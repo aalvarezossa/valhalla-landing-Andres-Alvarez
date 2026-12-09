@@ -1,3 +1,4 @@
+/* Tokens de diseño en :root: centralizan colores, tipografía, bordes, espacios y ancho máximo */
 :root {
   --color-bg: #0D121C;
   --color-surface: #1C2333;
@@ -24,22 +25,26 @@
   --container-max: 1200px;
 }
 
+/* box-sizing: border-box hace que padding y borde se sumen dentro del ancho y no lo desborden */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* scroll-behavior: smooth anima el salto entre secciones; scroll-padding-top compensa el header sticky */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 
+/* #home va al tope real de la página, por eso no necesita compensación superior extra */
 #home {
   scroll-margin-top: 0;
 }
 
+/* overflow-x: clip evita scroll horizontal accidental sin romper el comportamiento sticky */
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -67,11 +72,13 @@ ul {
   padding: 0;
 }
 
+/* :focus-visible muestra un contorno claro al navegar con teclado sin ensuciar el clic con mouse */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
+/* Enlace "Saltar al contenido": queda oculto arriba hasta que recibe foco con Tab */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -89,6 +96,7 @@ ul {
   top: var(--space-sm);
 }
 
+/* Oculta visualmente texto o anclas auxiliares pero lo mantiene accesible para lectores de pantalla */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -121,6 +129,7 @@ ul {
   background-color: rgba(214, 249, 138, 0.12);
 }
 
+/* clamp() escala el tamaño del título de forma fluida según el ancho de pantalla */
 .section-title {
   margin: 0;
   font-size: clamp(1.75rem, 4vw, 2.75rem);
@@ -188,6 +197,7 @@ ul {
   color: var(--color-muted);
 }
 
+/* Marca en rojo el campo solo cuando el usuario ya escribió algo y no cumple el formato de correo */
 .newsletter-input:invalid:not(:placeholder-shown) {
   border-color: var(--color-error);
   color: var(--color-error);
@@ -218,6 +228,7 @@ ul {
   color: var(--color-text);
 }
 
+/* Checkbox oculto que actúa como interruptor del menú móvil sin JavaScript */
 .nav-toggle {
   position: absolute;
   opacity: 0;
@@ -256,6 +267,7 @@ ul {
   padding: var(--space-md) var(--space-sm);
 }
 
+/* Cuando el checkbox está marcado (:checked), despliega el menú hermano .site-nav */
 .nav-toggle:checked ~ .site-nav {
   display: block;
 }
@@ -286,7 +298,7 @@ ul {
   color: var(--color-accent);
 }
 
-/* Layouts base por sección (mobile-first) */
+/* Layouts base por sección (mobile-first: una columna por defecto) */
 .hero-grid,
 .about-grid,
 .services-grid,
@@ -307,6 +319,7 @@ ul {
     radial-gradient(ellipse 55% 45% at 85% 25%, rgba(28, 35, 51, 0.8), transparent 70%);
 }
 
+/* ::before dibuja las líneas diagonales del héroe y mask-image las difumina hacia la esquina superior izquierda */
 .hero-section::before {
   content: "";
   position: absolute;
@@ -469,6 +482,7 @@ ul {
   display: none;
 }
 
+/* ::after dibuja el botón circular "+" y cambia a "−" cuando <details> tiene el atributo [open] */
 .faq-question::after {
   content: "+";
   flex-shrink: 0;
@@ -542,6 +556,7 @@ ul {
   gap: var(--space-md);
 }
 
+/* scroll-margin-top evita que el header fijo tape la tarjeta al saltar por ancla (#testimonial-1..3) */
 .testimonial-card {
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -564,6 +579,7 @@ ul {
   color: var(--color-on-accent);
 }
 
+/* :target resalta la tarjeta seleccionada mediante su enlace de ancla sin usar JavaScript */
 .testimonial-card:target {
   box-shadow: 0 0 0 2px var(--color-accent);
   transform: translateY(-2px);
@@ -641,7 +657,7 @@ ul {
   color: var(--color-accent);
 }
 
-/* Tablet / Escritorio (768px en adelante) */
+/* Tablet / Escritorio (768px en adelante): oculta hamburguesa, muestra menú horizontal y 2-3 columnas */
 @media (min-width: 768px) {
   .container {
     padding-inline: var(--space-md);
@@ -698,13 +714,14 @@ ul {
   }
 }
 
-/* Escritorio amplio (1440px en adelante) */
+/* Escritorio amplio (1440px en adelante): amplía el espaciado vertical entre secciones */
 @media (min-width: 1440px) {
   .section {
     padding-block: var(--space-2xl);
   }
 }
 
+/* Respeta la preferencia del sistema de reducir movimiento/transiciones */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
