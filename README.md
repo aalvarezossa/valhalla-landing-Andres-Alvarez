@@ -11,16 +11,25 @@ Landing page responsiva y accesible para **Valhalla**, startup de Medellín dedi
 
 ## Enlaces del proyecto
 
-- **Repositorio en GitHub:** `https://github.com/<tu-usuario-github>/valhalla-landing-Andres-Alvarez`
-- **Sitio publicado en GitHub Pages:** `https://<tu-usuario-github>.github.io/valhalla-landing-Andres-Alvarez/`
+- **Repositorio en GitHub:** `https://github.com/aalvarezossa/valhalla-landing-Andres-Alvarez.git`
+- **Sitio publicado en GitHub Pages:** `https://aalvarezossa.github.io/valhalla-landing-Andres-Alvarez/`
 
 ## Evidencias visuales y validación W3C
 
 ### Vista móvil (375 px)
-![Vista móvil 375px](assets/img/screenshot-mobile-375.png)
+![Vista móvil 375px-1](assets/img/screenshot-mobile-375/1.png)
+![Vista móvil 375px-2](assets/img/screenshot-mobile-375/2.png)
+![Vista móvil 375px-3](assets/img/screenshot-mobile-375/3.png)
+![Vista móvil 375px-4](assets/img/screenshot-mobile-375/4.png)
+![Vista móvil 375px-5](assets/img/screenshot-mobile-375/5.png)
+![Vista móvil 375px-6](assets/img/screenshot-mobile-375/6.png)
+![Vista móvil 375px-7](assets/img/screenshot-mobile-375/7.png)
 
 ### Vista escritorio (1440 px)
-![Vista escritorio 1440px](assets/img/screenshot-desktop-1440.png)
+![Vista escritorio 1440px-1](assets/img/screenshot-desktop-1440/1.png)
+![Vista escritorio 1440px-2](assets/img/screenshot-desktop-1440/2.png)
+![Vista escritorio 1440px-3](assets/img/screenshot-desktop-1440/3.png)
+![Vista escritorio 1440px-4](assets/img/screenshot-desktop-1440/4.png)
 
 ### Validación HTML5 en W3C Validator
 ![Validación W3C](assets/img/w3c-validator.png)
