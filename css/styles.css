@@ -1,9 +1,11 @@
-/* Tokens de diseño en :root: centralizan colores, tipografía, bordes, espacios y ancho máximo */
+/* Tokens de diseño y variables globales del tema oscuro */
 :root {
   --color-bg: #0D121C;
   --color-surface: #1C2333;
   --color-footer: #1E293B;
   --color-accent: #D6F98A;
+  /* Transparencia reutilizable del color acento para badges y fondos suaves */
+  --color-accent-soft: rgba(214, 249, 138, 0.12);
   --color-text: #FFFFFF;
   --color-muted: #8A93A6;
   --color-on-accent: #0D121C;
@@ -25,26 +27,25 @@
   --container-max: 1200px;
 }
 
-/* box-sizing: border-box hace que padding y borde se sumen dentro del ancho y no lo desborden */
+/* Box-sizing global para evitar desbordes al sumar padding y bordes */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* scroll-behavior: smooth anima el salto entre secciones; scroll-padding-top compensa el header sticky */
+/* Desplazamiento suave y compensación para el header fijo al saltar por anclas */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 
-/* #home va al tope real de la página, por eso no necesita compensación superior extra */
+/* Al volver a #home se posiciona desde el borde superior sin margen extra */
 #home {
   scroll-margin-top: 0;
 }
 
-/* overflow-x: clip evita scroll horizontal accidental sin romper el comportamiento sticky */
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -52,6 +53,7 @@ body {
   line-height: 1.6;
   background-color: var(--color-bg);
   color: var(--color-text);
+  /* Clip evita desborde horizontal sin romper position: sticky */
   overflow-x: clip;
 }
 
@@ -72,13 +74,13 @@ ul {
   padding: 0;
 }
 
-/* :focus-visible muestra un contorno claro al navegar con teclado sin ensuciar el clic con mouse */
+/* Indicador visible de foco para navegación con teclado */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-/* Enlace "Saltar al contenido": queda oculto arriba hasta que recibe foco con Tab */
+/* Enlace para saltar directamente al contenido principal */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -96,7 +98,7 @@ ul {
   top: var(--space-sm);
 }
 
-/* Oculta visualmente texto o anclas auxiliares pero lo mantiene accesible para lectores de pantalla */
+/* Utilidad para textos accesibles solo para lectores de pantalla */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -126,12 +128,12 @@ ul {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-accent);
-  background-color: rgba(214, 249, 138, 0.12);
+  background-color: var(--color-accent-soft);
 }
 
-/* clamp() escala el tamaño del título de forma fluida según el ancho de pantalla */
 .section-title {
   margin: 0;
+  /* Escala fluida entre tamaño móvil y escritorio con límites claros */
   font-size: clamp(1.75rem, 4vw, 2.75rem);
   font-weight: 700;
   line-height: 1.2;
@@ -197,10 +199,15 @@ ul {
   color: var(--color-muted);
 }
 
-/* Marca en rojo el campo solo cuando el usuario ya escribió algo y no cumple el formato de correo */
+/* Marca error solo cuando el usuario ya escribió y el correo no es válido */
 .newsletter-input:invalid:not(:placeholder-shown) {
   border-color: var(--color-error);
   color: var(--color-error);
+}
+
+/* Garantiza bordes sólidos en la sección de precios al tener preflight desactivado */
+:where(#pricing *) {
+  border: 0 solid;
 }
 
 /* Header & Navegación sin JavaScript */
@@ -209,6 +216,7 @@ ul {
   top: 0;
   z-index: 100;
   background-color: rgba(13, 18, 28, 0.94);
+  /* Desenfoque sutil del contenido que pasa por debajo del encabezado */
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -228,7 +236,6 @@ ul {
   color: var(--color-text);
 }
 
-/* Checkbox oculto que actúa como interruptor del menú móvil sin JavaScript */
 .nav-toggle {
   position: absolute;
   opacity: 0;
@@ -267,7 +274,7 @@ ul {
   padding: var(--space-md) var(--space-sm);
 }
 
-/* Cuando el checkbox está marcado (:checked), despliega el menú hermano .site-nav */
+/* Abre el menú en móvil al marcar el checkbox usando el combinador hermano general (~) */
 .nav-toggle:checked ~ .site-nav {
   display: block;
 }
@@ -298,7 +305,7 @@ ul {
   color: var(--color-accent);
 }
 
-/* Layouts base por sección (mobile-first: una columna por defecto) */
+/* Layouts base por sección (mobile-first) */
 .hero-grid,
 .about-grid,
 .services-grid,
@@ -319,7 +326,7 @@ ul {
     radial-gradient(ellipse 55% 45% at 85% 25%, rgba(28, 35, 51, 0.8), transparent 70%);
 }
 
-/* ::before dibuja las líneas diagonales del héroe y mask-image las difumina hacia la esquina superior izquierda */
+/* Patrón de líneas diagonales difuminadas; pointer-events: none evita bloquear clics */
 .hero-section::before {
   content: "";
   position: absolute;
@@ -397,6 +404,7 @@ ul {
   margin-top: var(--space-xs);
 }
 
+/* Mantiene proporción 4:3 y recorta sin deformar */
 .about-image {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -428,13 +436,14 @@ ul {
   background-color: var(--color-surface);
 }
 
+/* Círculo lima relleno con ícono oscuro; flex-shrink: 0 evita que se comprima */
 .service-icon {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  background-color: rgba(214, 249, 138, 0.12);
-  color: var(--color-accent);
+  border-radius: var(--radius-circle);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -482,7 +491,7 @@ ul {
   display: none;
 }
 
-/* ::after dibuja el botón circular "+" y cambia a "−" cuando <details> tiene el atributo [open] */
+/* Indicador visual "+" / "−" del acordeón sin JavaScript */
 .faq-question::after {
   content: "+";
   flex-shrink: 0;
@@ -550,14 +559,19 @@ ul {
   transform: translateY(-1px);
 }
 
+/* Carril desplazable horizontal con ajuste magnético (scroll-snap) */
 .testimonials-track {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
   gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-sm);
 }
 
-/* scroll-margin-top evita que el header fijo tape la tarjeta al saltar por ancla (#testimonial-1..3) */
 .testimonial-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
   background-color: var(--color-surface);
   color: var(--color-text);
   border-radius: var(--radius-card);
@@ -565,10 +579,20 @@ ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  /* Margen adicional al saltar por ancla para no quedar pegado al header */
   scroll-margin-top: 96px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.testimonial-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+}
+
+/* Tarjeta destacada con fondo lima y texto oscuro para conservar contraste */
 .testimonial-card--featured {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
@@ -579,7 +603,7 @@ ul {
   color: var(--color-on-accent);
 }
 
-/* :target resalta la tarjeta seleccionada mediante su enlace de ancla sin usar JavaScript */
+/* Resalta la tarjeta activa cuando es destino de un enlace ancla (#testimonial-1, etc.) */
 .testimonial-card:target {
   box-shadow: 0 0 0 2px var(--color-accent);
   transform: translateY(-2px);
@@ -600,13 +624,13 @@ ul {
 }
 
 .testimonial-name {
-  margin: 0;
+  display: block;
   font-size: 1rem;
   font-weight: 600;
 }
 
 .testimonial-role {
-  margin: 0;
+  display: block;
   font-size: 0.85rem;
   color: var(--color-muted);
 }
@@ -615,6 +639,10 @@ ul {
   margin: 0;
   font-size: 0.95rem;
   color: var(--color-muted);
+}
+
+.testimonial-quote p {
+  margin: 0;
 }
 
 /* Footer */
@@ -657,12 +685,14 @@ ul {
   color: var(--color-accent);
 }
 
-/* Tablet / Escritorio (768px en adelante): oculta hamburguesa, muestra menú horizontal y 2-3 columnas */
-@media (min-width: 768px) {
+/* Breakpoint corporativo de 913px en adelante */
+@media (min-width: 913px) {
   .container {
     padding-inline: var(--space-md);
   }
 
+  /* Oculta el checkbox y el botón hamburguesa en escritorio para evitar foco fantasma */
+  .nav-toggle,
   .nav-toggle-label {
     display: none;
   }
@@ -681,13 +711,36 @@ ul {
     gap: var(--space-md);
   }
 
+  /* Integra input y botón en una sola píldora a partir de 913px */
   .newsletter-form {
     flex-direction: row;
-    align-items: center;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  .newsletter-input {
+  .newsletter-form .newsletter-input {
     flex: 1;
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+  }
+
+  .newsletter-form .newsletter-input:focus-visible {
+    outline: none;
+  }
+
+  .newsletter-form:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .newsletter-form .btn-accent {
+    flex-shrink: 0;
   }
 
   .about-grid,
@@ -703,9 +756,9 @@ ul {
     justify-content: space-between;
   }
 
-  .testimonials-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-md);
+  /* Tres tarjetas visibles en el carril a partir de 913px */
+  .testimonial-card {
+    flex: 0 0 calc((100% - 2 * var(--space-md)) / 3);
   }
 
   .footer-inner {
@@ -714,16 +767,20 @@ ul {
   }
 }
 
-/* Escritorio amplio (1440px en adelante): amplía el espaciado vertical entre secciones */
+/* Escritorio amplio (1440px en adelante) */
 @media (min-width: 1440px) {
   .section {
     padding-block: var(--space-2xl);
   }
 }
 
-/* Respeta la preferencia del sistema de reducir movimiento/transiciones */
+/* Accesibilidad: respeta la preferencia del usuario de reducir movimiento */
 @media (prefers-reduced-motion: reduce) {
   html {
+    scroll-behavior: auto;
+  }
+
+  .testimonials-track {
     scroll-behavior: auto;
   }
 

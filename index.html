@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Codificación UTF-8 para tildes y caracteres especiales, y viewport para diseño responsive desde móviles -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Metadatos SEO y color del navegador -->
+  <meta name="description" content="Valhalla audita tu código, detecta riesgos antes de producción y acompaña a equipos en Latinoamérica para lanzar software confiable.">
+  <meta name="theme-color" content="#0D121C">
   <title>Valhalla — Auditoría de calidad y seguridad de software</title>
-
-  <!-- Precarga y carga de la tipografía Inter desde Google Fonts -->
+  <!-- Tipografía Inter desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS v3 por CDN usado exclusivamente en la sección de precios -->
+  <!-- Tailwind CSS v3 vía CDN con preflight desactivado para evitar conflictos con styles.css -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       corePlugins: {
-        // Desactiva el reset global de Tailwind para no pisar los estilos de styles.css
         preflight: false
       },
       theme: {
+        // Breakpoints alineados al requisito de 913px (sin 768px ni 1024px)
+        screens: {
+          sm: '640px',
+          md: '913px',
+          lg: '1200px'
+        },
         extend: {
-          // Tokens de color oficiales del proyecto disponibles como utilidades en Tailwind
           colors: {
             bg: '#0D121C',
             surface: '#1C2333',
@@ -38,24 +42,20 @@
       }
     };
   </script>
-
-  <!-- Hoja de estilos principal (variables CSS, Grid/Flexbox y componentes) y favicon -->
+  <!-- Hoja de estilos principal -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" type="image/png" href="assets/icons/valhalla-icon2.png">
 </head>
 <body>
-  <!-- Ancla superior oculta: permite que href="#home" suba hasta el tope real (y = 0) sin trabarse con el header sticky -->
-  <div id="home" class="visually-hidden"></div>
-
-  <!-- Enlace de accesibilidad: permite saltar directo al contenido usando teclado -->
+  <!-- Enlace para saltar navegación repetitiva y llegar directo al contenido principal -->
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
-  <!-- Encabezado principal fijo en la parte superior -->
-  <header class="site-header">
+  <!-- Encabezado pegajoso (#home apunta aquí para volver al inicio sin nodos vacíos) -->
+  <header id="home" class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand-logo">Valhalla</a>
 
-      <!-- Menú móvil sin JavaScript: checkbox oculto + label conectado por id/for que controla la visibilidad con :checked -->
+      <!-- Control de menú móvil sin JavaScript mediante checkbox + label -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir o cerrar menú de navegación">
       <label for="nav-toggle" class="nav-toggle-label">
         <span class="visually-hidden">Menú</span>
@@ -64,28 +64,25 @@
         <span aria-hidden="true"></span>
       </label>
 
-      <!-- Navegación principal por anclas internas (con Precios - Plus A) -->
+      <!-- Navegación principal ordenada según las secciones de la página -->
       <nav class="site-nav" aria-label="Navegación principal">
         <ul class="nav-list">
           <li><a href="#home">Inicio</a></li>
           <li><a href="#about">Nosotros</a></li>
           <li><a href="#services">Servicios</a></li>
+          <li><a href="#pricing">Precios</a></li>
           <li><a href="#faq">Preguntas</a></li>
           <li><a href="#testimonials">Testimonios</a></li>
-          <li><a href="#pricing">Precios</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Contenedor semántico del contenido principal único de la página -->
   <main id="main-content" tabindex="-1">
-
-    <!-- SECCIÓN 1: HERO (propuesta de valor principal y formulario de captación) -->
+    <!-- Sección Hero -->
     <section id="hero" class="section hero-section" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-content">
-          <!-- Único h1 de la página para mantener la jerarquía semántica -->
           <h1 id="hero-title" class="hero-title">
             <span class="hero-title-accent">Soluciones inteligentes para hacer crecer</span>
             <span class="hero-title-light">tu negocio en línea</span>
@@ -93,7 +90,7 @@
           <p class="hero-copy">
             Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.
           </p>
-          <!-- Formulario con validación nativa HTML5 (type="email" + required) sin envío externo -->
+          <!-- Formulario de captura inicial sin backend -->
           <form class="newsletter-form hero-form" action="#hero" method="get" aria-label="Suscripción inicial">
             <label for="hero-email" class="visually-hidden">Correo electrónico</label>
             <input
@@ -111,7 +108,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 2: NOSOTROS (presentación del servicio en dos columnas en escritorio) -->
+    <!-- Sección Nosotros -->
     <section id="about" class="section about-section" aria-labelledby="about-title">
       <div class="container about-grid">
         <div class="about-content">
@@ -126,13 +123,16 @@
           <img
             src="assets/img/coding-audit.jpeg"
             alt="Persona programando y revisando código en pantalla durante una auditoría de software"
+            width="800"
+            height="600"
+            loading="lazy"
             class="about-image"
           >
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: SERVICIOS (lista semántica <ul> con los 3 pilares e íconos SVG decorativos) -->
+    <!-- Sección Servicios / Cómo funciona -->
     <section id="services" class="section services-section" aria-labelledby="services-title">
       <div class="container services-grid">
         <div class="services-intro">
@@ -145,7 +145,6 @@
 
         <ul class="services-list">
           <li class="service-item">
-            <!-- aria-hidden="true" evita que los lectores de pantalla lean el código interno del ícono -->
             <div class="service-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 19V5"></path>
@@ -189,7 +188,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 4: PRECIOS (Plus A maquetado con clases utilitarias de Tailwind CSS v3) -->
+    <!-- Sección de Precios construida con utilidades de Tailwind CSS v3 -->
     <section id="pricing" class="py-16 md:py-24 font-sans" aria-labelledby="pricing-title">
       <div class="max-w-[1200px] mx-auto px-4 md:px-6">
         <div class="max-w-2xl mb-12">
@@ -204,7 +203,6 @@
           </p>
         </div>
 
-        <!-- Cuadrícula responsive: 1 columna en móvil, 2 en tablet, 3 en escritorio; cada tarjeta usa <article> por ser contenido independiente -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           <!-- Plan Básico -->
           <article class="flex flex-col justify-between rounded-[24px] bg-surface p-6 sm:p-8 border border-white/10 transition-transform duration-200 hover:-translate-y-1">
@@ -238,7 +236,7 @@
             </a>
           </article>
 
-          <!-- Plan Pro (destacado visualmente con borde accent e insignia "Más popular") -->
+          <!-- Plan Pro (destacado) -->
           <article class="flex flex-col justify-between rounded-[24px] bg-surface p-6 sm:p-8 border-2 border-accent shadow-lg transition-transform duration-200 hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -310,10 +308,9 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 5: PREGUNTAS FRECUENTES Y BOLETÍN -->
+    <!-- Sección Preguntas frecuentes (acordeón nativo <details>/<summary>) y boletín -->
     <section id="faq" class="section faq-section" aria-labelledby="faq-title">
       <div class="container faq-grid">
-        <!-- Acordeón nativo sin JavaScript usando <details> y <summary> (el primero inicia abierto con "open") -->
         <div class="faq-list">
           <details class="faq-item" open>
             <summary class="faq-question">¿Cómo me registro en el servicio?</summary>
@@ -331,7 +328,6 @@
           </details>
         </div>
 
-        <!-- Formulario secundario de suscripción al boletín -->
         <div class="faq-newsletter">
           <h2 id="faq-title" class="section-title">¿Cómo podemos ayudarte?</h2>
           <p class="section-description">
@@ -354,7 +350,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 6: TESTIMONIOS (navegación por indicadores sin JavaScript) -->
+    <!-- Sección Testimonios con carril horizontal y semántica de cita (<figure>, <blockquote>, <figcaption>) -->
     <section id="testimonials" class="section testimonials-section" aria-labelledby="testimonials-title">
       <div class="container">
         <div class="testimonials-header">
@@ -363,7 +359,7 @@
             <h2 id="testimonials-title" class="section-title">Lo que dicen nuestros clientes</h2>
           </div>
 
-          <!-- Botones indicadores: usan anclas (#testimonial-1..3) que llevan a cada tarjeta y la resaltan con :target en CSS -->
+          <!-- Enlaces ancla para desplazarse a cada tarjeta sin JavaScript -->
           <nav class="testimonial-indicators" aria-label="Seleccionar testimonio">
             <a href="#testimonial-1" class="indicator-btn" aria-label="Ir al testimonio 1: Amelia Ortiz">1</a>
             <a href="#testimonial-2" class="indicator-btn" aria-label="Ir al testimonio 2: Jacobo Restrepo">2</a>
@@ -371,64 +367,79 @@
           </nav>
         </div>
 
-        <div class="testimonials-track">
+        <!-- Carril enfocable por teclado para desplazamiento horizontal accesible -->
+        <div class="testimonials-track" tabindex="0" role="region" aria-label="Testimonios de clientes">
           <article id="testimonial-1" class="testimonial-card">
-            <div class="testimonial-author">
-              <img
-                src="assets/img/avatar-amelia.png"
-                alt="Retrato de Amelia Ortiz"
-                class="testimonial-avatar"
-              >
-              <div>
-                <h3 class="testimonial-name">Amelia Ortiz</h3>
-                <p class="testimonial-role">Gerente general</p>
-              </div>
-            </div>
-            <p class="testimonial-quote">
-              Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.
-            </p>
+            <figure class="testimonial-figure">
+              <figcaption class="testimonial-author">
+                <img
+                  src="assets/img/avatar-amelia.png"
+                  alt="Retrato de Amelia Ortiz"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  class="testimonial-avatar"
+                >
+                <div>
+                  <span class="testimonial-name">Amelia Ortiz</span>
+                  <span class="testimonial-role">Gerente general</span>
+                </div>
+              </figcaption>
+              <blockquote class="testimonial-quote">
+                <p>Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.</p>
+              </blockquote>
+            </figure>
           </article>
 
-          <!-- Tarjeta central destacada por defecto con fondo verde lima (--color-accent) -->
-          <article id="testimonial-2" class="testimonial-card  testimonial-card--featured">
-            <div class="testimonial-author">
-              <img
-                src="assets/img/avatar-jacobo.png"
-                alt="Retrato de Jacobo Restrepo"
-                class="testimonial-avatar"
-              >
-              <div>
-                <h3 class="testimonial-name">Jacobo Restrepo</h3>
-                <p class="testimonial-role">CTO</p>
-              </div>
-            </div>
-            <p class="testimonial-quote">
-              Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.
-            </p>
+          <article id="testimonial-2" class="testimonial-card testimonial-card--featured">
+            <figure class="testimonial-figure">
+              <figcaption class="testimonial-author">
+                <img
+                  src="assets/img/avatar-jacobo.png"
+                  alt="Retrato de Jacobo Restrepo"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  class="testimonial-avatar"
+                >
+                <div>
+                  <span class="testimonial-name">Jacobo Restrepo</span>
+                  <span class="testimonial-role">CTO</span>
+                </div>
+              </figcaption>
+              <blockquote class="testimonial-quote">
+                <p>Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.</p>
+              </blockquote>
+            </figure>
           </article>
 
           <article id="testimonial-3" class="testimonial-card">
-            <div class="testimonial-author">
-              <img
-                src="assets/img/avatar-mariana.png"
-                alt="Retrato de Mariana Quintero"
-                class="testimonial-avatar"
-              >
-              <div>
-                <h3 class="testimonial-name">Mariana Quintero</h3>
-                <p class="testimonial-role">Líder de producto</p>
-              </div>
-            </div>
-            <p class="testimonial-quote">
-              Por fin un reporte técnico que todo el equipo entiende. Las prioridades quedaron claras desde el día uno.
-            </p>
+            <figure class="testimonial-figure">
+              <figcaption class="testimonial-author">
+                <img
+                  src="assets/img/avatar-mariana.png"
+                  alt="Retrato de Mariana Quintero"
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  class="testimonial-avatar"
+                >
+                <div>
+                  <span class="testimonial-name">Mariana Quintero</span>
+                  <span class="testimonial-role">Líder de producto</span>
+                </div>
+              </figcaption>
+              <blockquote class="testimonial-quote">
+                <p>Por fin un reporte técnico que todo el equipo entiende. Las prioridades quedaron claras desde el día uno.</p>
+              </blockquote>
+            </figure>
           </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA: derechos reservados y enlaces rápidos incluyendo regreso a #home -->
+  <!-- Pie de página -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">© 2026 Valhalla. Todos los derechos reservados.</p>
