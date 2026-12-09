@@ -1,56 +1,33 @@
-# Registro de uso responsable de IA — Valhalla Landing Page
+# Registro de consultas y apoyo con IA
 
-Este documento registra los prompts utilizados como apoyo puntual durante el desarrollo de la prueba técnica **Valhalla**, detallando el objetivo, la técnica de prompting aplicada, el resultado obtenido y las decisiones tomadas sobre cada respuesta.
+Durante el desarrollo de la landing page de **Valhalla** utilicé apoyo puntual de **Gemini** para destrabar dudas de maquetación, accesibilidad, estilos con Tailwind CSS v3 y organización del código, revisando y probando cada cambio en el navegador antes de dejarlo en el repositorio.
 
----
+## Consulta 1 — Estructura base, navegación y ancla superior (#home)
+- **Objetivo:** Definir la estructura semántica de `index.html`, la navegación sin JavaScript y el comportamiento correcto de `#home` al volver arriba.
+- **Técnica aplicada:** Descomposición por secciones y verificación de comportamiento de anclas y scroll.
+- **Prompt:**
+  > "Ayúdame a armar la estructura base en HTML5 semántico y CSS vanilla para la landing page de Valhalla usando los tokens del documento (#0D121C, #1C2333, #1E293B, #D6F98A, #FFFFFF, #8A93A6, #FF6B6B y tipografía Inter), con enfoque mobile-first desde 320 px y sin JavaScript propio."
+- **Respuesta:** Se propuso la estructura con `header`, `nav`, `main`, `section` y `footer`, el menú móvil con `input[type="checkbox"]` sin JS, el enlace de salto al contenido principal y los identificadores de sección.
+- **Qué conservé y qué cambié:** Conservé la estructura semántica, el menú sin JavaScript y los tokens de color/tipografía. Cambié los textos de ejemplo por los oficiales en español del documento, mantuve los enlaces correspondientes a las secciones pedidas más `Precios` y moví `id="home"` al elemento superior antes del encabezado pegajoso porque tenerlo en el `<header sticky>` impedía que el scroll subiera hasta el inicio real de la página.
+- **Prueba realizada:** Abrí la página en el navegador, revisé la jerarquía de encabezados, comprobé que no hubiera enlaces vacíos y probé el salto a `#home` desde el menú, el logo y el pie de página.
 
-## Prompt 1: Estructura base HTML5 semántica y tokens CSS
+## Consulta 2 — Variables CSS, diseño adaptable, fondo del hero y Tailwind v3
+- **Objetivo:** Organizar los tokens CSS, el diseño responsive con Grid/Flexbox, el estilo del fondo del hero y la sección de precios con Tailwind CSS v3.
+- **Técnica aplicada:** Restricción de contexto y aislamiento de estilos de framework.
+- **Prompt:**
+  > "Muéstrame cómo organizar las variables CSS y el diseño adaptable con Grid y Flexbox para la landing de Valhalla, incluyendo el bloque de precios con Tailwind CSS v3 por CDN sin que altere el resto de estilos."
+- **Respuesta:** Se estructuraron las variables en `:root`, los estilos de `:focus-visible`, las cuadrículas responsive y la carga de Tailwind v3 (`3.4.17`) con `corePlugins: { preflight: false }` y extensión de colores/fuente en `tailwind.config`.
+- **Qué conservé y qué cambié:** Conservé las variables CSS, la configuración de `preflight: false` para no pisar los estilos base y la grilla adaptable. Ajusté la dirección y el difuminado de las líneas diagonales en el hero porque inicialmente cubrían todo el ancho o iban en sentido opuesto a la referencia, y revisé los espaciados en `320 px` y `375 px` para evitar desbordes horizontales.
+- **Prueba realizada:** Probé la vista en `320 px`, `375 px`, `768 px` y `1440 px`, revisé `prefers-reduced-motion` y confirmé que no se generara scroll horizontal.
 
-- **Objetivo:** Definir el esqueleto inicial de `index.html` y las variables CSS obligatorias del sistema de diseño sin utilizar JavaScript ni frameworks en el núcleo.
-- **Prompt exacto:**
-  > "Actúa como desarrollador frontend senior. Genera el esqueleto base en HTML5 semántico y CSS vanilla para la landing page de Valhalla usando exclusivamente estos tokens: fondo #0D121C, tarjetas #1C2333, footer #1E293B, acento #D6F98A, texto #FFFFFF, texto secundario #8A93A6, error #FF6B6B, tipografía Inter (400, 500, 600, 700), radio píldora 999px y radio tarjeta 24px. Restricciones: cero JavaScript, enfoque mobile-first desde 320px y nombres de clases e IDs en inglés."
-- **Técnica aplicada:** Rol + Contexto + Tarea + Restricciones explícitas + Formato de salida.
-- **Resumen de lo que respondió la IA:** Entregó la estructura base con `<header>`, `<main>`, `<section>` y `<footer>`, junto con el bloque `:root` en `css/styles.css` y las reglas iniciales de tipografía y cajas.
-- **Qué conservé o cambié y por qué:** Conservé todos los tokens en `:root` y las etiquetas semánticas; ajusté los `id` de las secciones (`#home`, `#about`, `#services`, `#faq`, `#testimonials`, `#pricing`) para asegurar que coincidieran exactamente con los enlaces internos exigidos por el enunciado.
+## Consulta 3 — Acordeón FAQ, testimonios, validación W3C y documentación
+- **Objetivo:** Resolver el acordeón de preguntas frecuentes y los indicadores de testimonios sin JavaScript, y preparar la validación HTML y la documentación.
+- **Técnica aplicada:** Soluciones nativas HTML/CSS y lista de verificación previa a la entrega.
+- **Prompt:**
+  > "Revise cómo resolver las preguntas frecuentes con details y summary, los indicadores de testimonios con anclas sin JavaScript y qué revisar en la validación HTML del W3C y en el README antes de publicar."
+- **Respuesta:** Se planteó el uso de `<details>` y `<summary>` para el acordeón, enlaces `#testimonial-1`, `#testimonial-2` y `#testimonial-3` con `:target` y `scroll-margin-top`, y el flujo para validar el HTML en W3C y documentar capturas y decisiones en `README.md`.
+- **Qué conservé y qué cambié:** Conservé el acordeón nativo sin JavaScript, los anclajes de testimonios y la estructura de evidencias. Corregí la sintaxis de múltiples capturas en Markdown (separando cada imagen en su propio `![alt](ruta)`) y vinculé las rutas reales guardadas en `assets/img/` y `assets/icons/` tras comprobarlas en el navegador.
+- **Prueba realizada:** Probé los formularios de correo (vacío, formato inválido y válido), abrí y cerré las preguntas frecuentes, probé los enlaces de testimonios y revisé el marcado en el validador de HTML del W3C.
 
----
-
-## Prompt 2: Menú móvil y navegación de testimonios sin JavaScript
-
-- **Objetivo:** Resolver la interacción del menú hamburguesa en móvil y los 3 indicadores circulares de testimonios usando únicamente HTML y CSS.
-- **Prompt exacto:**
-  > "Como especialista en CSS accesible, muéstrame cómo implementar en HTML y CSS puro: 1) un menú móvil desplegable con checkbox y label accesible que pase a barra horizontal desde 768px, y 2) tres indicadores circulares enlazados a #testimonial-1, #testimonial-2 y #testimonial-3 que resalten la tarjeta activa con :target sin quedar ocultas detrás de un header sticky."
-- **Técnica aplicada:** Rol + Tarea dividida en dos requisitos + Restricciones técnicas (sin JS, accesibilidad con teclado).
-- **Resumen de lo que respondió la IA:** Propuso el patrón `input[type="checkbox"]:checked ~ .site-nav` con estilos `:focus-visible`, y para testimonios propuso enlaces de ancla con `scroll-margin-top` y `:target`.
-- **Qué conservé o cambié y por qué:** Conservé ambos mecanismos porque cumplen al 100% con la regla de cero JavaScript y son navegables con teclado. Añadí áreas táctiles mínimas de `44px × 44px` en los botones indicadores y en el botón del menú móvil para mejorar la usabilidad en pantallas de `320px` y `375px`.
-
----
-
-## Prompt 3: Sección de precios (`#pricing`) aislada con Tailwind CSS v3 por CDN
-
-- **Objetivo:** Construir la sección opcional de precios (Plus A) con Tailwind CSS v3 sin afectar los estilos vanilla del resto del sitio.
-- **Prompt exacto:**
-  > "Construye únicamente la sección #pricing de Valhalla usando clases de Tailwind CSS v3 (CDN 3.4.17). Incluye el bloque tailwind.config con los colores del sistema de diseño en theme.extend y desactiva preflight para no romper mi CSS vanilla. Incluye 3 planes: Básico (40 USD por repositorio al mes), Pro (70 USD, destacado) y Empresa (110 USD), cada uno con 3 beneficios y un botón hacia #faq."
-- **Técnica aplicada:** Contexto + Restricciones de aislamiento (`preflight: false`, versión fija `3.4.17`) + Especificación exacta de datos.
-- **Resumen de lo que respondió la IA:** Generó el `<script>` de CDN, la configuración `tailwind.config` con `corePlugins: { preflight: false }` y una rejilla responsiva (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`) con los tres planes.
-- **Qué conservé o cambié y por qué:** Conservé la configuración de `preflight: false` y las clases utilitarias responsivas (`sm:`, `md:`, `lg:`, `hover:`, `focus-visible:`). Revisé que los enlaces de cada plan apuntaran directamente a `#faq` y que los textos de beneficios reflejaran los servicios reales de auditoría de Valhalla.
-
----
-
-## Prompt 4: Auditoría de accesibilidad, contraste y validación W3C
-
-- **Objetivo:** Revisar el HTML y CSS completos para corregir posibles problemas de accesibilidad, navegación por teclado y estándares W3C antes de publicar en GitHub Pages.
-- **Prompt exacto:**
-  > "Revisa mi código HTML y CSS de la landing page de Valhalla como auditor de accesibilidad web (WCAG AA) y validador W3C. Verifica jerarquía de encabezados, etiquetas de formularios, estados :focus-visible, enlaces vacíos, soporte para prefers-reduced-motion y ausencia de desbordamiento horizontal en 320px."
-- **Técnica aplicada:** Rol de auditor + Lista de verificación técnica + Restricciones de cumplimiento.
-- **Resumen de lo que respondió la IA:** Sugirió añadir un enlace `skip-link` para saltar al contenido principal, etiquetas `<label class="visually-hidden">` asociadas a los campos de correo, `scroll-padding-top` en `html` y la media query `@media (prefers-reduced-motion: reduce)`.
-- **Qué conservé o cambié y por qué:** Incorporé todas las mejoras propuestas porque fortalecen la navegación con teclado y la validación W3C sin agregar complejidad innecesaria.
-
----
-
-## Reflexión final: ¿En qué momento la IA dio algo incorrecto o incompleto y cómo lo detecté?
-
-Durante el desarrollo detecté dos situaciones en las que fue necesario intervenir y corregir la salida de la IA:
-
-1. **Separación de etiquetas `<script>` con Tailwind CSS v3 por CDN:** Al integrar Tailwind CSS v3, el enunciado indica que no se permiten etiquetas `<script>`, salvo el CDN de Tailwind y su bloque de configuración. Inicialmente tuve que verificar con cuidado que no se introdujera ningún script adicional ni interactividad JS en el menú o en los testimonios, revisando línea por línea el `<head>` y el final del `<body>` para confirmar que solo existieran la carga del CDN (`3.4.17`) y el objeto `tailwind.config`.
-2. **Rutas de imágenes y manejo de ramas en Git:** En una de las iteraciones iniciales, al cambiar de rama sin haber ejecutado `git commit` previo sobre `css/styles.css`, el archivo quedó vacío en mi entorno local. Lo detecté al recargar la vista previa en el navegador y comprobar que se habían perdido los estilos; lo solucioné revisando `git status` y `git log`, restaurando la hoja de estilos completa y confirmando cada cambio con commits convencionales antes de cambiar de rama.
+## Reflexión final sobre errores e imprecisiones detectadas
+El apoyo de IA agilizó la resolución de dudas puntuales y la redacción inicial de bloques repetitivos, pero no sustituyó la revisión manual ni las pruebas en el navegador. Durante el proceso detecté imprecisiones que tuve que corregir por mi cuenta: diferencias entre los textos de ejemplo en inglés de la imagen de referencia y los textos oficiales en español del documento, un primer ajuste del fondo diagonal que no coincidía del todo con la dirección y el difuminado buscados, el comportamiento incompleto del ancla `#home` mientras estaba en el encabezado pegajoso, y errores de formato al intentar poner varias rutas en una sola imagen de Markdown. Validar cada cambio en el navegador, en distintos anchos de pantalla y con el validador del W3C fue clave para dejar una entrega coherente y funcional.
