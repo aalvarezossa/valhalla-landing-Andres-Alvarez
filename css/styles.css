@@ -33,6 +33,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -42,7 +43,7 @@ body {
   line-height: 1.6;
   background-color: var(--color-bg);
   color: var(--color-text);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -65,6 +66,23 @@ ul {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-sm);
+  z-index: 200;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
 }
 
 .visually-hidden {
@@ -119,6 +137,7 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.85rem 1.75rem;
   border: 0;
   border-radius: var(--radius-pill);
@@ -175,7 +194,7 @@ ul {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(13, 18, 28, 0.92);
+  background-color: rgba(13, 18, 28, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -207,12 +226,13 @@ ul {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
   cursor: pointer;
 }
 
-.nav-toggle-label span {
+.nav-toggle-label span[aria-hidden="true"] {
   display: block;
   width: 24px;
   height: 2px;
@@ -236,6 +256,12 @@ ul {
   display: block;
 }
 
+.nav-toggle:focus-visible + .nav-toggle-label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 .nav-list {
   display: flex;
   flex-direction: column;
@@ -244,7 +270,7 @@ ul {
 
 .nav-list a {
   display: inline-block;
-  padding-block: 0.25rem;
+  padding-block: 0.35rem;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-muted);
@@ -284,7 +310,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: clamp(2.1rem, 7vw, 4rem);
+  font-size: clamp(2rem, 7vw, 4rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -392,6 +418,7 @@ ul {
 .faq-question {
   list-style: none;
   cursor: pointer;
+  min-height: 44px;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--color-text);
@@ -408,12 +435,12 @@ ul {
 .faq-question::after {
   content: "+";
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-circle);
   background-color: var(--color-accent);
   color: var(--color-on-accent);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
   display: inline-flex;
@@ -452,8 +479,8 @@ ul {
 }
 
 .indicator-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-circle);
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -565,6 +592,8 @@ ul {
 }
 
 .footer-links a {
+  display: inline-block;
+  padding-block: 0.25rem;
   font-size: 0.9rem;
   color: var(--color-muted);
   transition: color 0.2s ease;
@@ -636,5 +665,17 @@ ul {
 @media (min-width: 1440px) {
   .section {
     padding-block: var(--space-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
