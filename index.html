@@ -34,15 +34,18 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
   <header id="home" class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand-logo">Valhalla</a>
 
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir o cerrar menú de navegación">
-      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span class="visually-hidden">Menú</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </label>
 
       <nav class="site-nav" aria-label="Navegación principal">
@@ -58,7 +61,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section id="hero" class="section hero-section" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -77,6 +80,7 @@
               type="email"
               class="newsletter-input"
               placeholder="Correo electrónico"
+              autocomplete="email"
               required
             >
             <button type="submit" class="btn-accent">Suscribirme</button>
@@ -308,6 +312,7 @@
               type="email"
               class="newsletter-input"
               placeholder="Correo electrónico"
+              autocomplete="email"
               required
             >
             <button type="submit" class="btn-accent">Suscribirme</button>
