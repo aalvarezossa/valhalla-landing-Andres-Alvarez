@@ -175,7 +175,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          <!-- Plan Básico -->
           <article class="flex flex-col justify-between rounded-[24px] bg-surface p-6 sm:p-8 border border-white/10 transition-transform duration-200 hover:-translate-y-1">
             <div>
               <h3 class="text-xl font-semibold text-white m-0">Básico</h3>
@@ -207,7 +206,6 @@
             </a>
           </article>
 
-          <!-- Plan Pro (Destacado) -->
           <article class="flex flex-col justify-between rounded-[24px] bg-surface p-6 sm:p-8 border-2 border-accent shadow-lg transition-transform duration-200 hover:-translate-y-1">
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -244,7 +242,6 @@
             </a>
           </article>
 
-          <!-- Plan Empresa -->
           <article class="flex flex-col justify-between rounded-[24px] bg-surface p-6 sm:p-8 border border-white/10 transition-transform duration-200 hover:-translate-y-1 md:col-span-2 lg:col-span-1">
             <div>
               <h3 class="text-xl font-semibold text-white m-0">Empresa</h3>
@@ -281,13 +278,111 @@
 
     <section id="faq" class="section faq-section" aria-labelledby="faq-title">
       <div class="container faq-grid">
-        <h2 id="faq-title" class="section-title"></h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">¿Cómo me registro en el servicio?</summary>
+            <p class="faq-answer">Déjanos tu correo y un asesor te contactará en menos de 24 horas.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">¿Qué debo preparar antes de empezar?</summary>
+            <p class="faq-answer">Acceso de lectura a tu repositorio y una breve descripción de tu producto.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">¿Mi empresa necesita un equipo técnico propio?</summary>
+            <p class="faq-answer">No. Nuestro reporte está pensado para que cualquier persona del negocio entienda las prioridades.</p>
+          </details>
+        </div>
+
+        <div class="faq-newsletter">
+          <h2 id="faq-title" class="section-title">¿Cómo podemos ayudarte?</h2>
+          <p class="section-description">
+            Suscríbete a nuestro boletín y recibe novedades sobre seguridad y buenas prácticas.
+          </p>
+          <form class="newsletter-form" action="#faq" method="get" aria-label="Suscripción al boletín">
+            <label for="faq-email" class="visually-hidden">Correo electrónico</label>
+            <input
+              id="faq-email"
+              name="email"
+              type="email"
+              class="newsletter-input"
+              placeholder="Correo electrónico"
+              required
+            >
+            <button type="submit" class="btn-accent">Suscribirme</button>
+          </form>
+        </div>
       </div>
     </section>
 
     <section id="testimonials" class="section testimonials-section" aria-labelledby="testimonials-title">
       <div class="container">
-        <h2 id="testimonials-title" class="section-title"></h2>
+        <div class="testimonials-header">
+          <div>
+            <span class="eyebrow-badge">Testimonios</span>
+            <h2 id="testimonials-title" class="section-title">Lo que dicen nuestros clientes</h2>
+          </div>
+
+          <nav class="testimonial-indicators" aria-label="Seleccionar testimonio">
+            <a href="#testimonial-1" class="indicator-btn" aria-label="Ir al testimonio 1: Amelia Ortiz">1</a>
+            <a href="#testimonial-2" class="indicator-btn" aria-label="Ir al testimonio 2: Jacobo Restrepo">2</a>
+            <a href="#testimonial-3" class="indicator-btn" aria-label="Ir al testimonio 3: Mariana Quintero">3</a>
+          </nav>
+        </div>
+
+        <div class="testimonials-track">
+          <article id="testimonial-1" class="testimonial-card testimonial-card--featured">
+            <div class="testimonial-author">
+              <img
+                src="assets/img/avatar-amelia.jpg"
+                alt="Retrato de Amelia Ortiz"
+                class="testimonial-avatar"
+              >
+              <div>
+                <h3 class="testimonial-name">Amelia Ortiz</h3>
+                <p class="testimonial-role">Gerente general</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">
+              Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.
+            </p>
+          </article>
+
+          <article id="testimonial-2" class="testimonial-card">
+            <div class="testimonial-author">
+              <img
+                src="assets/img/avatar-jacobo.jpg"
+                alt="Retrato de Jacobo Restrepo"
+                class="testimonial-avatar"
+              >
+              <div>
+                <h3 class="testimonial-name">Jacobo Restrepo</h3>
+                <p class="testimonial-role">CTO</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">
+              Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.
+            </p>
+          </article>
+
+          <article id="testimonial-3" class="testimonial-card">
+            <div class="testimonial-author">
+              <img
+                src="assets/img/avatar-mariana.jpg"
+                alt="Retrato de Mariana Quintero"
+                class="testimonial-avatar"
+              >
+              <div>
+                <h3 class="testimonial-name">Mariana Quintero</h3>
+                <p class="testimonial-role">Líder de producto</p>
+              </div>
+            </div>
+            <p class="testimonial-quote">
+              Por fin un reporte técnico que todo el equipo entiende. Las prioridades quedaron claras desde el día uno.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
